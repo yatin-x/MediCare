@@ -23,6 +23,19 @@ model User {
   patients     Patient[]      @relation("DoctorPatients")
   patientChart Patient?       @relation("PatientLogin")
   visits       Visit[]
+  schedule     DoctorSchedule[]
+}
+
+model DoctorSchedule {
+  id        String   @id @default(uuid())
+  doctorId  String
+  weekday   Int
+  startMin  Int
+  endMin    Int
+  slotMins  Int      @default(20)
+  doctor    User     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, weekday])
 }
 
 model Patient {

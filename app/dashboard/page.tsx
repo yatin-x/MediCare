@@ -56,6 +56,8 @@ function DashboardInner() {
   const [walkInName, setWalkInName] = useState('')
   const [walkInAllergies, setWalkInAllergies] = useState('')
   const [starting, setStarting] = useState<string | null>(null)
+  const [hours, setHours] = useState<Array<{ id?: string; weekday: number; startMin: number; endMin: number; slotMins: number }>>([])
+  const [hoursBusy, setHoursBusy] = useState(false)
 
   useEffect(() => {
     if (status === 'authenticated' && session?.user?.role === 'patient') {
@@ -102,7 +104,34 @@ function DashboardInner() {
   useEffect(() => {
     if (status !== 'authenticated' || session?.user?.role === 'patient') return
     fetch('/api/appointments').then(r => r.json()).then(d => setAppointments(d.appointments ?? []))
+    fetch('/api/me/schedule').then(r => r.json()).then(d => setHours(d.windows ?? []))
   }, [status, session])
+
+  function minsLabel(mins: number) {
+    const h = Math.floor(mins / 60)
+    const m = mins % 60
+    const ampm = h >= 12 ? 'pm' : 'am'
+    const hr = h % 12 === 0 ? 12 : h % 12
+    return `${hr}:${m.toString().padStart(2, '0')} ${ampm}`
+  }
+
+  const weekdayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+  async function saveHours() {
+    setHoursBusy(true)
+    const res = await fetch('/api/me/schedule', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ windows: hours }),
+    })
+    const data = await res.json()
+    setHoursBusy(false)
+    if (!res.ok) {
+      setError(data.error || 'Could not save hours')
+      return
+    }
+    setHours(data.windows ?? hours)
+  }
 
   async function startAppointment(id: string) {
     setStarting(id)
@@ -210,19 +239,21 @@ function DashboardInner() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 24, flexWrap: 'wrap' }}>
               <div>
                 <h1 className="font-display" style={{ fontSize: '2rem', marginBottom: 6 }}>Today’s clinic</h1>
-                <p style={{ color: 'var(--doc-muted)', fontSize: 14, maxWidth: 520 }}>
-                  Start the booking that matches the waiting patient. They join from their Home screen, or with the room ID on the call.
+                <p style={{ color: 'var(--doc-muted)', fontSize: 14, maxWidth: 560 }}>
+                  Patients book a slot from your hours below. Start that row at the scheduled time so they can join from Home.
                 </p>
               </div>
             </div>
             <div className="doc-queue" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.4fr) minmax(280px, 0.8fr)', gap: 16, marginBottom: 28 }}>
               <section className="doc-card" style={{ padding: 20 }}>
-                <p className="doc-label">Queue</p>
+                <p className="doc-label">Scheduled queue</p>
                 {queue.length === 0 ? (
                   <p style={{ color: 'var(--doc-muted)', fontSize: 14, lineHeight: 1.5 }}>
-                    No live or upcoming bookings. Patients book this doctor account, then you start their row.
+                    No bookings on your timetable yet. Patients pick an open slot from Book.
                   </p>
-                ) : queue.map(a => (
+                ) : queue.map(a => {
+                  const due = Date.now() >= new Date(a.scheduledAt).getTime() - 15 * 60 * 1000
+                  return (
                   <div key={a.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--doc-line)' }}>
                     <div>
                       <p style={{ fontSize: 15, fontWeight: 600 }}>{a.patient.name}</p>
@@ -230,13 +261,15 @@ function DashboardInner() {
                         {new Date(a.scheduledAt).toLocaleString('en-IN')} · {a.status.replace(/_/g, ' ')}
                         {a.visit?.roomId ? ` · ${a.visit.roomId}` : ''}
                         {a.reason ? ` · ${a.reason}` : ''}
+                        {due && !a.visit ? ' · due' : ''}
                       </p>
                     </div>
                     <button disabled={starting === a.id} onClick={() => startAppointment(a.id)} className="doc-primary">
-                      {a.visit ? 'Rejoin' : (starting === a.id ? 'Opening…' : 'Start')}
+                      {a.visit ? 'Rejoin' : (starting === a.id ? 'Opening…' : 'Start at this time')}
                     </button>
                   </div>
-                ))}
+                )})
+                }
               </section>
               <section className="doc-card" style={{ padding: 20 }}>
                 <p className="doc-label">Walk-in</p>
@@ -245,8 +278,52 @@ function DashboardInner() {
                 <button onClick={walkIn} disabled={!walkInName.trim() || starting === 'walkin'} className="doc-primary" style={{ width: '100%' }}>
                   {starting === 'walkin' ? 'Creating…' : 'Open walk-in room'}
                 </button>
+                <p style={{ fontSize: 12, color: 'var(--doc-muted)', marginTop: 10 }}>Walk-in skips the timetable. Prefer starting a booked slot when you can.</p>
               </section>
             </div>
+            <section className="doc-card" style={{ padding: 20, marginBottom: 28 }}>
+              <p className="doc-label">Clinic hours (patients can only book these slots)</p>
+              {hours.length === 0 ? (
+                <p style={{ color: 'var(--doc-muted)', fontSize: 14 }}>Loading hours…</p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {hours.map((w, i) => (
+                    <div key={`${w.weekday}-${i}`} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                      <select className="doc-input" style={{ width: 120 }} value={w.weekday} onChange={e => {
+                        const next = [...hours]
+                        next[i] = { ...w, weekday: Number(e.target.value) }
+                        setHours(next)
+                      }}>
+                        {weekdayNames.map((name, d) => <option key={name} value={d}>{name}</option>)}
+                      </select>
+                      <input className="doc-input" style={{ width: 110 }} type="time" value={`${String(Math.floor(w.startMin / 60)).padStart(2, '0')}:${String(w.startMin % 60).padStart(2, '0')}`}
+                        onChange={e => {
+                          const [h, m] = e.target.value.split(':').map(Number)
+                          const next = [...hours]
+                          next[i] = { ...w, startMin: h * 60 + m }
+                          setHours(next)
+                        }} />
+                      <span style={{ color: 'var(--doc-muted)' }}>to</span>
+                      <input className="doc-input" style={{ width: 110 }} type="time" value={`${String(Math.floor(w.endMin / 60)).padStart(2, '0')}:${String(w.endMin % 60).padStart(2, '0')}`}
+                        onChange={e => {
+                          const [h, m] = e.target.value.split(':').map(Number)
+                          const next = [...hours]
+                          next[i] = { ...w, endMin: h * 60 + m }
+                          setHours(next)
+                        }} />
+                      <span style={{ fontSize: 12, color: 'var(--doc-muted)' }}>{minsLabel(w.startMin)}–{minsLabel(w.endMin)}</span>
+                      <button type="button" className="doc-ghost" onClick={() => setHours(hours.filter((_, j) => j !== i))}>Remove</button>
+                    </div>
+                  ))}
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                    <button type="button" className="doc-ghost" onClick={() => setHours([...hours, { weekday: 1, startMin: 10 * 60, endMin: 13 * 60, slotMins: 20 }])}>Add window</button>
+                    <button type="button" className="doc-primary" disabled={hoursBusy} onClick={() => void saveHours()}>
+                      {hoursBusy ? 'Saving…' : 'Save hours'}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
             <p className="doc-label">Charts</p>
           </>
         )}

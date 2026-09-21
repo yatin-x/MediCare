@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 
 const links = [
   { href: '/patient', label: 'Home' },
-  { href: '/patient/book', label: 'Book' },
+  { href: '/patient/book', label: 'Book a slot' },
   { href: '/patient/visits', label: 'Visits' },
   { href: '/patient/profile', label: 'Profile' },
 ]

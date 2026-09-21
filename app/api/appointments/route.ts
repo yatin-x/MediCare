@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getAppUser, isDoctor, isPatient } from '@/lib/session'
 import { ensurePatientChart } from '@/lib/patientAccount'
+import { SLOT_MINS, slotIsOpen } from '@/lib/schedule'
 
 export async function GET() {
   const user = await getAppUser()
@@ -67,6 +68,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Doctor not found' }, { status: 404 })
   }
 
+  if (!(await slotIsOpen(doctorId, scheduledAt))) {
+    return NextResponse.json({
+      error: 'That time is not on this doctor’s schedule, or it is already booked. Pick an open slot.',
+    }, { status: 409 })
+  }
+
   if (!chart.doctorId) {
     await prisma.patient.update({
       where: { id: chart.id },
@@ -79,7 +86,7 @@ export async function POST(req: Request) {
       doctorId,
       patientId: chart.id,
       scheduledAt,
-      durationMins: 20,
+      durationMins: SLOT_MINS,
       type: 'video',
       reason: reason || 'Video consult',
       status: 'scheduled',

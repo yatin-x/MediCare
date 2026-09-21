@@ -89,7 +89,7 @@ export default function PatientHomePage() {
     <main>
       <h1 style={{ fontSize: '1.85rem', marginBottom: 8 }}>Hello, {session?.user?.name}</h1>
       <p style={{ color: 'var(--pat-muted)', marginBottom: 24 }}>
-        Book a doctor, join when they start, then read your care summary here.
+        Request a slot on the doctor’s timetable, wait until that time, then join when they start the call.
       </p>
 
       <section className="pat-card" style={{ padding: 22, marginBottom: 16 }} aria-labelledby="next-step">
@@ -109,7 +109,7 @@ export default function PatientHomePage() {
               </button>
             ) : (
               <p style={{ fontSize: 15, color: 'var(--pat-warn)', marginTop: 12 }} role="status">
-                Waiting for {doctorLabel} to start this booking. Keep this page open — Join appears automatically.
+                Your slot is {upcoming ? new Date(upcoming.scheduledAt).toLocaleString('en-IN') : 'booked'}. Join appears here when {doctorLabel} starts this booking at that time.
               </p>
             )}
           </>
@@ -142,9 +142,9 @@ export default function PatientHomePage() {
         <details style={{ marginTop: 16, color: 'var(--pat-muted)', fontSize: 14 }}>
           <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--pat-ink)' }}>How joining works</summary>
           <ol style={{ margin: '10px 0 0 18px', lineHeight: 1.7 }}>
-            <li>Book the doctor who will actually log in (match the email if names look similar).</li>
-            <li>They start <em>your</em> booking from their queue.</li>
-            <li>Join here, or type the 8-character code from their call screen.</li>
+            <li>Book an open slot on that doctor’s clinic hours (match the email if names look similar).</li>
+            <li>At the scheduled time they start <em>your</em> booking from their queue.</li>
+            <li>Join here — you do not need a room code unless they send one.</li>
           </ol>
         </details>
       </section>
