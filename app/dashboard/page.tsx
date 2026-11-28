@@ -268,8 +268,8 @@ function DashboardInner() {
                       {a.visit ? 'Rejoin' : (starting === a.id ? 'Opening…' : 'Start at this time')}
                     </button>
                   </div>
-                )})
-                }
+                  )
+                })}
               </section>
               <section className="doc-card" style={{ padding: 20 }}>
                 <p className="doc-label">Walk-in</p>

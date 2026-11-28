@@ -613,14 +613,6 @@ export type AppointmentUncheckedUpdateManyWithoutPatientNestedInput = {
   deleteMany?: Prisma.AppointmentScalarWhereInput | Prisma.AppointmentScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type AppointmentCreateNestedOneWithoutVisitInput = {
   create?: Prisma.XOR<Prisma.AppointmentCreateWithoutVisitInput, Prisma.AppointmentUncheckedCreateWithoutVisitInput>
   connectOrCreate?: Prisma.AppointmentCreateOrConnectWithoutVisitInput

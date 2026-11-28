@@ -52,9 +52,12 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  DoctorSchedule: 'DoctorSchedule',
   Patient: 'Patient',
   Appointment: 'Appointment',
   Visit: 'Visit',
+  ClinicalAssertion: 'ClinicalAssertion',
+  ClinicalEvent: 'ClinicalEvent',
   VisitEvent: 'VisitEvent',
   AgentRun: 'AgentRun',
   AgentStep: 'AgentStep',
@@ -93,6 +96,18 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const DoctorScheduleScalarFieldEnum = {
+  id: 'id',
+  doctorId: 'doctorId',
+  weekday: 'weekday',
+  startMin: 'startMin',
+  endMin: 'endMin',
+  slotMins: 'slotMins'
+} as const
+
+export type DoctorScheduleScalarFieldEnum = (typeof DoctorScheduleScalarFieldEnum)[keyof typeof DoctorScheduleScalarFieldEnum]
 
 
 export const PatientScalarFieldEnum = {
@@ -159,6 +174,38 @@ export const VisitScalarFieldEnum = {
 } as const
 
 export type VisitScalarFieldEnum = (typeof VisitScalarFieldEnum)[keyof typeof VisitScalarFieldEnum]
+
+
+export const ClinicalAssertionScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  visitId: 'visitId',
+  kind: 'kind',
+  text: 'text',
+  status: 'status',
+  quote: 'quote',
+  start: 'start',
+  end: 'end',
+  supersedesId: 'supersedesId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClinicalAssertionScalarFieldEnum = (typeof ClinicalAssertionScalarFieldEnum)[keyof typeof ClinicalAssertionScalarFieldEnum]
+
+
+export const ClinicalEventScalarFieldEnum = {
+  id: 'id',
+  patientId: 'patientId',
+  visitId: 'visitId',
+  type: 'type',
+  summary: 'summary',
+  status: 'status',
+  assertionId: 'assertionId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClinicalEventScalarFieldEnum = (typeof ClinicalEventScalarFieldEnum)[keyof typeof ClinicalEventScalarFieldEnum]
 
 
 export const VisitEventScalarFieldEnum = {

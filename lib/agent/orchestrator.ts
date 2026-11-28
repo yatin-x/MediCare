@@ -4,12 +4,14 @@ import { preprocessText } from '@/lib/nlp'
 import { logStep, timedTool } from './audit.ts'
 import { groundClaims, isUnusableTranscriptChunk } from './grounding.ts'
 import { auditorFlags, buildPatientSummary, buildSoapDraft, decideWorkers } from './policy.ts'
+import { allergiesForSafety, planMemory, type PriorAssertion } from './memory.ts'
 import { mergeUrgency } from './rules.ts'
 import { detectAllergyConflicts } from './safety.ts'
 import {
   getPatientChart,
   getVisit,
   keywordExtract,
+  listMemoryAssertions,
   listPriorVisits,
   predictUrgencyML,
   predictUrgencyRules,
@@ -144,7 +146,13 @@ export async function runEncounterOrchestrator(opts: {
     const chart = await timedTool(run.id, 'getPatientChart', { patientId: visitRow.patientId }, () =>
       getPatientChart(visitRow.patientId!),
     )
-    state.chart.allergies = chart?.allergies ?? []
+    const memoryRows = await timedTool(
+      run.id,
+      'listMemoryAssertions',
+      { patientId: visitRow.patientId, excludeVisitId: visit.id },
+      () => listMemoryAssertions(visitRow.patientId!, visit.id),
+    )
+    state.chart.allergies = allergiesForSafety(chart?.allergies ?? [], memoryRows)
     const prior = await timedTool(
       run.id,
       'listPriorVisits',
@@ -253,6 +261,81 @@ export async function runEncounterOrchestrator(opts: {
         allergyConflicts: state.allergyConflicts,
       })
     }
+  }
+
+  if (visit.patientId) {
+    const merged = mergeUrgency(
+      state.ml,
+      state.rules ?? { urgency: state.urgency, confidence: state.confidence, source: 'rule-based' },
+    )
+    const priorRows = await prisma.clinicalAssertion.findMany({
+      where: { patientId: visit.patientId, visitId: { not: visit.id } },
+      select: { id: true, kind: true, text: true, status: true },
+    })
+    const planned = planMemory({
+      transcript,
+      extracted: state.extracted,
+      claims: state.claims,
+      prior: priorRows as PriorAssertion[],
+      merged,
+      ml: state.ml,
+      rules: state.rules,
+    })
+    await prisma.clinicalEvent.deleteMany({ where: { visitId: visit.id } })
+    await prisma.clinicalAssertion.deleteMany({ where: { visitId: visit.id } })
+    const idByKey = new Map<string, string>()
+    for (const row of planned.assertions) {
+      const created = await prisma.clinicalAssertion.create({
+        data: {
+          patientId: visit.patientId,
+          visitId: visit.id,
+          kind: row.kind,
+          text: row.text,
+          status: row.status,
+          quote: row.quote,
+          start: row.start,
+          end: row.end,
+          supersedesId: row.supersedesId,
+        },
+      })
+      idByKey.set(row.key, created.id)
+    }
+    for (const ev of planned.events) {
+      const assertionId = ev.assertionKey ? idByKey.get(ev.assertionKey) ?? null : null
+      const created = await prisma.clinicalEvent.create({
+        data: {
+          patientId: visit.patientId,
+          visitId: visit.id,
+          type: ev.type,
+          summary: ev.summary,
+          status: 'open',
+          assertionId,
+        },
+      })
+      if (ev.type === 'estimator_disagreement') {
+        const existing = state.needsApproval.find(a => a.type === 'urgency_conflict')
+        if (existing) {
+          existing.payload.eventId = created.id
+          existing.payload.assertionId = assertionId
+        }
+      } else if (ev.type === 'contradiction' || ev.type === 'ungrounded') {
+        state.needsApproval.push({
+          type: 'memory_review',
+          payload: {
+            eventId: created.id,
+            assertionId,
+            memoryType: ev.type,
+            summary: ev.summary,
+          },
+        })
+      }
+    }
+    const allergyApproval = state.needsApproval.find(a => a.type === 'allergy_conflict')
+    if (allergyApproval) {
+      const allergyId = [...idByKey.entries()].find(([k]) => k.startsWith('allergy:'))?.[1]
+      if (allergyId) allergyApproval.payload.assertionId = allergyId
+    }
+    await logStep(run.id, 'supervisor', 'memory', `${planned.assertions.length} assertions, ${planned.events.length} events`)
   }
 
   state.needsApproval.push({

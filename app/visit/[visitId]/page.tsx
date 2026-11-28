@@ -8,6 +8,7 @@ interface Step { id: string; agent: string; action: string; thought: string | nu
 interface Tool { id: string; tool: string; ok: boolean; latencyMs: number; input: unknown; output: unknown }
 interface Approval { id: string; type: string; status: string; payload: Record<string, unknown> }
 interface Claim { id: string; kind: string; text: string; quote: string; start: number; end: number }
+interface ClinicalEvent { id: string; type: string; summary: string; status: string; assertionId: string | null }
 
 interface VisitPayload {
   id: string
@@ -33,6 +34,7 @@ interface VisitPayload {
     approvals: Approval[]
   }>
   approvals: Approval[]
+  clinicalEvents?: ClinicalEvent[]
 }
 
 function pillClass(urgency: string | null) {
@@ -49,7 +51,11 @@ export default function VisitCockpitPage() {
   const id = params.visitId as string
   const [visit, setVisit] = useState<VisitPayload | null>(null)
   const [visitNumber, setVisitNumber] = useState<number | null>(null)
-  const [priorVisits, setPriorVisits] = useState<Array<{ id: string; line: string }>>([])
+  const [priorVisits, setPriorVisits] = useState<Array<{
+    id: string
+    line: string
+    confirmed?: Array<{ id: string; kind: string; text: string }>
+  }>>([])
   const [error, setError] = useState('')
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -103,6 +109,9 @@ export default function VisitCockpitPage() {
   const claims = Array.isArray(visit.claims) ? visit.claims : []
   const approvals = run?.approvals ?? visit.approvals
   const pending = approvals.filter(a => a.status === 'pending')
+  const openEvents = (visit.clinicalEvents ?? []).filter(e => e.status === 'open')
+  const approvalForEvent = (eventId: string) =>
+    approvals.find(a => a.status === 'pending' && a.payload?.eventId === eventId)
 
   return (
     <main className="doc-app">
@@ -130,6 +139,27 @@ export default function VisitCockpitPage() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(280px, 0.85fr)', gap: 16 }} className="doc-queue">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {openEvents.length > 0 && (
+              <section className="doc-card" style={{ padding: 22, borderColor: 'var(--doc-high)' }}>
+                <p className="doc-label">Review required</p>
+                {openEvents.map(ev => {
+                  const appr = approvalForEvent(ev.id)
+                  return (
+                    <div key={ev.id} style={{ padding: '12px 0', borderBottom: '1px solid var(--doc-line)' }}>
+                      <p style={{ fontSize: 14, fontWeight: 600 }}>{ev.type.replace(/_/g, ' ')}</p>
+                      <p style={{ fontSize: 13, color: 'var(--doc-muted)', margin: '6px 0 10px', lineHeight: 1.5 }}>{ev.summary}</p>
+                      {appr && (
+                        <span style={{ display: 'flex', gap: 8 }}>
+                          <button disabled={busy === appr.id} onClick={() => decide(appr.id, 'approved')} className="doc-approve">Approve</button>
+                          <button disabled={busy === appr.id} onClick={() => decide(appr.id, 'rejected')} className="doc-reject">Reject</button>
+                        </span>
+                      )}
+                    </div>
+                  )
+                })}
+              </section>
+            )}
+
             <section className="doc-card" style={{ padding: 22 }}>
               <p className="doc-label">SOAP draft · not a diagnosis</p>
               <pre style={{ whiteSpace: 'pre-wrap', fontSize: 15, lineHeight: 1.7, fontFamily: 'inherit', margin: 0 }}>
@@ -176,7 +206,16 @@ export default function VisitCockpitPage() {
               {priorVisits.length === 0
                 ? <p style={{ color: 'var(--doc-muted)', fontSize: 13 }}>First visit for this patient.</p>
                 : priorVisits.map(p => (
-                  <p key={p.id} style={{ fontSize: 13, marginBottom: 8, lineHeight: 1.45 }}>{p.line}</p>
+                  <div key={p.id} style={{ marginBottom: 12 }}>
+                    <p style={{ fontSize: 13, marginBottom: 6, lineHeight: 1.45 }}>{p.line}</p>
+                    {p.confirmed?.length
+                      ? p.confirmed.map(a => (
+                        <p key={a.id} style={{ fontSize: 12, color: 'var(--doc-muted)', marginBottom: 4, lineHeight: 1.4 }}>
+                          Confirmed {a.kind}: {a.text}
+                        </p>
+                      ))
+                      : <p style={{ fontSize: 12, color: 'var(--doc-muted)' }}>No clinician-confirmed assertions.</p>}
+                  </div>
                 ))}
             </section>
 

@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model DoctorSchedule
+ * 
+ */
+export type DoctorSchedule = Prisma.DoctorScheduleModel
+/**
  * Model Patient
  * 
  */
@@ -61,6 +66,16 @@ export type Appointment = Prisma.AppointmentModel
  * 
  */
 export type Visit = Prisma.VisitModel
+/**
+ * Model ClinicalAssertion
+ * 
+ */
+export type ClinicalAssertion = Prisma.ClinicalAssertionModel
+/**
+ * Model ClinicalEvent
+ * 
+ */
+export type ClinicalEvent = Prisma.ClinicalEventModel
 /**
  * Model VisitEvent
  * 

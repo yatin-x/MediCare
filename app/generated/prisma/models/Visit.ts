@@ -350,6 +350,8 @@ export type VisitWhereInput = {
   events?: Prisma.VisitEventListRelationFilter
   agentRuns?: Prisma.AgentRunListRelationFilter
   approvals?: Prisma.ApprovalListRelationFilter
+  assertions?: Prisma.ClinicalAssertionListRelationFilter
+  clinicalEvents?: Prisma.ClinicalEventListRelationFilter
 }
 
 export type VisitOrderByWithRelationInput = {
@@ -382,6 +384,8 @@ export type VisitOrderByWithRelationInput = {
   events?: Prisma.VisitEventOrderByRelationAggregateInput
   agentRuns?: Prisma.AgentRunOrderByRelationAggregateInput
   approvals?: Prisma.ApprovalOrderByRelationAggregateInput
+  assertions?: Prisma.ClinicalAssertionOrderByRelationAggregateInput
+  clinicalEvents?: Prisma.ClinicalEventOrderByRelationAggregateInput
 }
 
 export type VisitWhereUniqueInput = Prisma.AtLeast<{
@@ -417,6 +421,8 @@ export type VisitWhereUniqueInput = Prisma.AtLeast<{
   events?: Prisma.VisitEventListRelationFilter
   agentRuns?: Prisma.AgentRunListRelationFilter
   approvals?: Prisma.ApprovalListRelationFilter
+  assertions?: Prisma.ClinicalAssertionListRelationFilter
+  clinicalEvents?: Prisma.ClinicalEventListRelationFilter
 }, "id" | "roomId" | "appointmentId">
 
 export type VisitOrderByWithAggregationInput = {
@@ -506,6 +512,8 @@ export type VisitCreateInput = {
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateInput = {
@@ -535,6 +543,8 @@ export type VisitUncheckedCreateInput = {
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUpdateInput = {
@@ -564,6 +574,8 @@ export type VisitUpdateInput = {
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateInput = {
@@ -593,6 +605,8 @@ export type VisitUncheckedUpdateInput = {
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitCreateManyInput = {
@@ -919,6 +933,34 @@ export type NullableFloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type VisitCreateNestedOneWithoutAssertionsInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutAssertionsInput, Prisma.VisitUncheckedCreateWithoutAssertionsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutAssertionsInput
+  connect?: Prisma.VisitWhereUniqueInput
+}
+
+export type VisitUpdateOneRequiredWithoutAssertionsNestedInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutAssertionsInput, Prisma.VisitUncheckedCreateWithoutAssertionsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutAssertionsInput
+  upsert?: Prisma.VisitUpsertWithoutAssertionsInput
+  connect?: Prisma.VisitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VisitUpdateToOneWithWhereWithoutAssertionsInput, Prisma.VisitUpdateWithoutAssertionsInput>, Prisma.VisitUncheckedUpdateWithoutAssertionsInput>
+}
+
+export type VisitCreateNestedOneWithoutClinicalEventsInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutClinicalEventsInput, Prisma.VisitUncheckedCreateWithoutClinicalEventsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutClinicalEventsInput
+  connect?: Prisma.VisitWhereUniqueInput
+}
+
+export type VisitUpdateOneRequiredWithoutClinicalEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.VisitCreateWithoutClinicalEventsInput, Prisma.VisitUncheckedCreateWithoutClinicalEventsInput>
+  connectOrCreate?: Prisma.VisitCreateOrConnectWithoutClinicalEventsInput
+  upsert?: Prisma.VisitUpsertWithoutClinicalEventsInput
+  connect?: Prisma.VisitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VisitUpdateToOneWithWhereWithoutClinicalEventsInput, Prisma.VisitUpdateWithoutClinicalEventsInput>, Prisma.VisitUncheckedUpdateWithoutClinicalEventsInput>
+}
+
 export type VisitCreateNestedOneWithoutEventsInput = {
   create?: Prisma.XOR<Prisma.VisitCreateWithoutEventsInput, Prisma.VisitUncheckedCreateWithoutEventsInput>
   connectOrCreate?: Prisma.VisitCreateOrConnectWithoutEventsInput
@@ -987,6 +1029,8 @@ export type VisitCreateWithoutDoctorInput = {
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutDoctorInput = {
@@ -1015,6 +1059,8 @@ export type VisitUncheckedCreateWithoutDoctorInput = {
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutDoctorInput = {
@@ -1098,6 +1144,8 @@ export type VisitCreateWithoutPatientInput = {
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutPatientInput = {
@@ -1126,6 +1174,8 @@ export type VisitUncheckedCreateWithoutPatientInput = {
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutPatientInput = {
@@ -1180,6 +1230,8 @@ export type VisitCreateWithoutAppointmentInput = {
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutAppointmentInput = {
@@ -1208,6 +1260,8 @@ export type VisitUncheckedCreateWithoutAppointmentInput = {
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutAppointmentInput = {
@@ -1252,6 +1306,8 @@ export type VisitUpdateWithoutAppointmentInput = {
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutAppointmentInput = {
@@ -1280,6 +1336,280 @@ export type VisitUncheckedUpdateWithoutAppointmentInput = {
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitCreateWithoutAssertionsInput = {
+  id?: string
+  roomId: string
+  doctorName?: string | null
+  patientName?: string | null
+  transcript?: string | null
+  cleanText?: string | null
+  symptoms?: Prisma.VisitCreatesymptomsInput | string[]
+  medicines?: Prisma.VisitCreatemedicinesInput | string[]
+  advice?: Prisma.VisitCreateadviceInput | string[]
+  duration?: string | null
+  urgency?: string | null
+  confidence?: number | null
+  summary?: string | null
+  soapDraft?: string | null
+  patientSummary?: string | null
+  noteStatus?: string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutVisitInput
+  doctor: Prisma.UserCreateNestedOneWithoutVisitsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutVisitsInput
+  events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
+  approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
+}
+
+export type VisitUncheckedCreateWithoutAssertionsInput = {
+  id?: string
+  roomId: string
+  doctorName?: string | null
+  patientName?: string | null
+  transcript?: string | null
+  cleanText?: string | null
+  symptoms?: Prisma.VisitCreatesymptomsInput | string[]
+  medicines?: Prisma.VisitCreatemedicinesInput | string[]
+  advice?: Prisma.VisitCreateadviceInput | string[]
+  duration?: string | null
+  urgency?: string | null
+  confidence?: number | null
+  summary?: string | null
+  soapDraft?: string | null
+  patientSummary?: string | null
+  noteStatus?: string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointmentId?: string | null
+  doctorId: string
+  patientId?: string | null
+  events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
+  approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
+}
+
+export type VisitCreateOrConnectWithoutAssertionsInput = {
+  where: Prisma.VisitWhereUniqueInput
+  create: Prisma.XOR<Prisma.VisitCreateWithoutAssertionsInput, Prisma.VisitUncheckedCreateWithoutAssertionsInput>
+}
+
+export type VisitUpsertWithoutAssertionsInput = {
+  update: Prisma.XOR<Prisma.VisitUpdateWithoutAssertionsInput, Prisma.VisitUncheckedUpdateWithoutAssertionsInput>
+  create: Prisma.XOR<Prisma.VisitCreateWithoutAssertionsInput, Prisma.VisitUncheckedCreateWithoutAssertionsInput>
+  where?: Prisma.VisitWhereInput
+}
+
+export type VisitUpdateToOneWithWhereWithoutAssertionsInput = {
+  where?: Prisma.VisitWhereInput
+  data: Prisma.XOR<Prisma.VisitUpdateWithoutAssertionsInput, Prisma.VisitUncheckedUpdateWithoutAssertionsInput>
+}
+
+export type VisitUpdateWithoutAssertionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transcript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cleanText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  symptoms?: Prisma.VisitUpdatesymptomsInput | string[]
+  medicines?: Prisma.VisitUpdatemedicinesInput | string[]
+  advice?: Prisma.VisitUpdateadviceInput | string[]
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soapDraft?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  noteStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointment?: Prisma.AppointmentUpdateOneWithoutVisitNestedInput
+  doctor?: Prisma.UserUpdateOneRequiredWithoutVisitsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutVisitsNestedInput
+  events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
+  approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitUncheckedUpdateWithoutAssertionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transcript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cleanText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  symptoms?: Prisma.VisitUpdatesymptomsInput | string[]
+  medicines?: Prisma.VisitUpdatemedicinesInput | string[]
+  advice?: Prisma.VisitUpdateadviceInput | string[]
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soapDraft?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  noteStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
+  approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitCreateWithoutClinicalEventsInput = {
+  id?: string
+  roomId: string
+  doctorName?: string | null
+  patientName?: string | null
+  transcript?: string | null
+  cleanText?: string | null
+  symptoms?: Prisma.VisitCreatesymptomsInput | string[]
+  medicines?: Prisma.VisitCreatemedicinesInput | string[]
+  advice?: Prisma.VisitCreateadviceInput | string[]
+  duration?: string | null
+  urgency?: string | null
+  confidence?: number | null
+  summary?: string | null
+  soapDraft?: string | null
+  patientSummary?: string | null
+  noteStatus?: string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointment?: Prisma.AppointmentCreateNestedOneWithoutVisitInput
+  doctor: Prisma.UserCreateNestedOneWithoutVisitsInput
+  patient?: Prisma.PatientCreateNestedOneWithoutVisitsInput
+  events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
+  agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
+  approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+}
+
+export type VisitUncheckedCreateWithoutClinicalEventsInput = {
+  id?: string
+  roomId: string
+  doctorName?: string | null
+  patientName?: string | null
+  transcript?: string | null
+  cleanText?: string | null
+  symptoms?: Prisma.VisitCreatesymptomsInput | string[]
+  medicines?: Prisma.VisitCreatemedicinesInput | string[]
+  advice?: Prisma.VisitCreateadviceInput | string[]
+  duration?: string | null
+  urgency?: string | null
+  confidence?: number | null
+  summary?: string | null
+  soapDraft?: string | null
+  patientSummary?: string | null
+  noteStatus?: string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointmentId?: string | null
+  doctorId: string
+  patientId?: string | null
+  events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
+  agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
+  approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+}
+
+export type VisitCreateOrConnectWithoutClinicalEventsInput = {
+  where: Prisma.VisitWhereUniqueInput
+  create: Prisma.XOR<Prisma.VisitCreateWithoutClinicalEventsInput, Prisma.VisitUncheckedCreateWithoutClinicalEventsInput>
+}
+
+export type VisitUpsertWithoutClinicalEventsInput = {
+  update: Prisma.XOR<Prisma.VisitUpdateWithoutClinicalEventsInput, Prisma.VisitUncheckedUpdateWithoutClinicalEventsInput>
+  create: Prisma.XOR<Prisma.VisitCreateWithoutClinicalEventsInput, Prisma.VisitUncheckedCreateWithoutClinicalEventsInput>
+  where?: Prisma.VisitWhereInput
+}
+
+export type VisitUpdateToOneWithWhereWithoutClinicalEventsInput = {
+  where?: Prisma.VisitWhereInput
+  data: Prisma.XOR<Prisma.VisitUpdateWithoutClinicalEventsInput, Prisma.VisitUncheckedUpdateWithoutClinicalEventsInput>
+}
+
+export type VisitUpdateWithoutClinicalEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transcript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cleanText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  symptoms?: Prisma.VisitUpdatesymptomsInput | string[]
+  medicines?: Prisma.VisitUpdatemedicinesInput | string[]
+  advice?: Prisma.VisitUpdateadviceInput | string[]
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soapDraft?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  noteStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointment?: Prisma.AppointmentUpdateOneWithoutVisitNestedInput
+  doctor?: Prisma.UserUpdateOneRequiredWithoutVisitsNestedInput
+  patient?: Prisma.PatientUpdateOneWithoutVisitsNestedInput
+  events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
+  agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
+  approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+}
+
+export type VisitUncheckedUpdateWithoutClinicalEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roomId?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transcript?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cleanText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  symptoms?: Prisma.VisitUpdatesymptomsInput | string[]
+  medicines?: Prisma.VisitUpdatemedicinesInput | string[]
+  advice?: Prisma.VisitUpdateadviceInput | string[]
+  duration?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  confidence?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soapDraft?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  patientSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  noteStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  claims?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
+  agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
+  approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitCreateWithoutEventsInput = {
@@ -1308,6 +1638,8 @@ export type VisitCreateWithoutEventsInput = {
   patient?: Prisma.PatientCreateNestedOneWithoutVisitsInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutEventsInput = {
@@ -1336,6 +1668,8 @@ export type VisitUncheckedCreateWithoutEventsInput = {
   patientId?: string | null
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutEventsInput = {
@@ -1380,6 +1714,8 @@ export type VisitUpdateWithoutEventsInput = {
   patient?: Prisma.PatientUpdateOneWithoutVisitsNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutEventsInput = {
@@ -1408,6 +1744,8 @@ export type VisitUncheckedUpdateWithoutEventsInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitCreateWithoutAgentRunsInput = {
@@ -1436,6 +1774,8 @@ export type VisitCreateWithoutAgentRunsInput = {
   patient?: Prisma.PatientCreateNestedOneWithoutVisitsInput
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutAgentRunsInput = {
@@ -1464,6 +1804,8 @@ export type VisitUncheckedCreateWithoutAgentRunsInput = {
   patientId?: string | null
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   approvals?: Prisma.ApprovalUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutAgentRunsInput = {
@@ -1508,6 +1850,8 @@ export type VisitUpdateWithoutAgentRunsInput = {
   patient?: Prisma.PatientUpdateOneWithoutVisitsNestedInput
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutAgentRunsInput = {
@@ -1536,6 +1880,8 @@ export type VisitUncheckedUpdateWithoutAgentRunsInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitCreateWithoutApprovalsInput = {
@@ -1564,6 +1910,8 @@ export type VisitCreateWithoutApprovalsInput = {
   patient?: Prisma.PatientCreateNestedOneWithoutVisitsInput
   events?: Prisma.VisitEventCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventCreateNestedManyWithoutVisitInput
 }
 
 export type VisitUncheckedCreateWithoutApprovalsInput = {
@@ -1592,6 +1940,8 @@ export type VisitUncheckedCreateWithoutApprovalsInput = {
   patientId?: string | null
   events?: Prisma.VisitEventUncheckedCreateNestedManyWithoutVisitInput
   agentRuns?: Prisma.AgentRunUncheckedCreateNestedManyWithoutVisitInput
+  assertions?: Prisma.ClinicalAssertionUncheckedCreateNestedManyWithoutVisitInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedCreateNestedManyWithoutVisitInput
 }
 
 export type VisitCreateOrConnectWithoutApprovalsInput = {
@@ -1636,6 +1986,8 @@ export type VisitUpdateWithoutApprovalsInput = {
   patient?: Prisma.PatientUpdateOneWithoutVisitsNestedInput
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutApprovalsInput = {
@@ -1664,6 +2016,8 @@ export type VisitUncheckedUpdateWithoutApprovalsInput = {
   patientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitCreateManyDoctorInput = {
@@ -1717,6 +2071,8 @@ export type VisitUpdateWithoutDoctorInput = {
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutDoctorInput = {
@@ -1745,6 +2101,8 @@ export type VisitUncheckedUpdateWithoutDoctorInput = {
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateManyWithoutDoctorInput = {
@@ -1823,6 +2181,8 @@ export type VisitUpdateWithoutPatientInput = {
   events?: Prisma.VisitEventUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateWithoutPatientInput = {
@@ -1851,6 +2211,8 @@ export type VisitUncheckedUpdateWithoutPatientInput = {
   events?: Prisma.VisitEventUncheckedUpdateManyWithoutVisitNestedInput
   agentRuns?: Prisma.AgentRunUncheckedUpdateManyWithoutVisitNestedInput
   approvals?: Prisma.ApprovalUncheckedUpdateManyWithoutVisitNestedInput
+  assertions?: Prisma.ClinicalAssertionUncheckedUpdateManyWithoutVisitNestedInput
+  clinicalEvents?: Prisma.ClinicalEventUncheckedUpdateManyWithoutVisitNestedInput
 }
 
 export type VisitUncheckedUpdateManyWithoutPatientInput = {
@@ -1887,12 +2249,16 @@ export type VisitCountOutputType = {
   events: number
   agentRuns: number
   approvals: number
+  assertions: number
+  clinicalEvents: number
 }
 
 export type VisitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | VisitCountOutputTypeCountEventsArgs
   agentRuns?: boolean | VisitCountOutputTypeCountAgentRunsArgs
   approvals?: boolean | VisitCountOutputTypeCountApprovalsArgs
+  assertions?: boolean | VisitCountOutputTypeCountAssertionsArgs
+  clinicalEvents?: boolean | VisitCountOutputTypeCountClinicalEventsArgs
 }
 
 /**
@@ -1926,6 +2292,20 @@ export type VisitCountOutputTypeCountApprovalsArgs<ExtArgs extends runtime.Types
   where?: Prisma.ApprovalWhereInput
 }
 
+/**
+ * VisitCountOutputType without action
+ */
+export type VisitCountOutputTypeCountAssertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClinicalAssertionWhereInput
+}
+
+/**
+ * VisitCountOutputType without action
+ */
+export type VisitCountOutputTypeCountClinicalEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClinicalEventWhereInput
+}
+
 
 export type VisitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1957,6 +2337,8 @@ export type VisitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   events?: boolean | Prisma.Visit$eventsArgs<ExtArgs>
   agentRuns?: boolean | Prisma.Visit$agentRunsArgs<ExtArgs>
   approvals?: boolean | Prisma.Visit$approvalsArgs<ExtArgs>
+  assertions?: boolean | Prisma.Visit$assertionsArgs<ExtArgs>
+  clinicalEvents?: boolean | Prisma.Visit$clinicalEventsArgs<ExtArgs>
   _count?: boolean | Prisma.VisitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["visit"]>
 
@@ -2052,6 +2434,8 @@ export type VisitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   events?: boolean | Prisma.Visit$eventsArgs<ExtArgs>
   agentRuns?: boolean | Prisma.Visit$agentRunsArgs<ExtArgs>
   approvals?: boolean | Prisma.Visit$approvalsArgs<ExtArgs>
+  assertions?: boolean | Prisma.Visit$assertionsArgs<ExtArgs>
+  clinicalEvents?: boolean | Prisma.Visit$clinicalEventsArgs<ExtArgs>
   _count?: boolean | Prisma.VisitCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VisitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2074,6 +2458,8 @@ export type $VisitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     events: Prisma.$VisitEventPayload<ExtArgs>[]
     agentRuns: Prisma.$AgentRunPayload<ExtArgs>[]
     approvals: Prisma.$ApprovalPayload<ExtArgs>[]
+    assertions: Prisma.$ClinicalAssertionPayload<ExtArgs>[]
+    clinicalEvents: Prisma.$ClinicalEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2499,6 +2885,8 @@ export interface Prisma__VisitClient<T, Null = never, ExtArgs extends runtime.Ty
   events<T extends Prisma.Visit$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   agentRuns<T extends Prisma.Visit$agentRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$agentRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AgentRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvals<T extends Prisma.Visit$approvalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$approvalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assertions<T extends Prisma.Visit$assertionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$assertionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalAssertionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  clinicalEvents<T extends Prisma.Visit$clinicalEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Visit$clinicalEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClinicalEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3059,6 +3447,54 @@ export type Visit$approvalsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ApprovalScalarFieldEnum | Prisma.ApprovalScalarFieldEnum[]
+}
+
+/**
+ * Visit.assertions
+ */
+export type Visit$assertionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClinicalAssertion
+   */
+  select?: Prisma.ClinicalAssertionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClinicalAssertion
+   */
+  omit?: Prisma.ClinicalAssertionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClinicalAssertionInclude<ExtArgs> | null
+  where?: Prisma.ClinicalAssertionWhereInput
+  orderBy?: Prisma.ClinicalAssertionOrderByWithRelationInput | Prisma.ClinicalAssertionOrderByWithRelationInput[]
+  cursor?: Prisma.ClinicalAssertionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClinicalAssertionScalarFieldEnum | Prisma.ClinicalAssertionScalarFieldEnum[]
+}
+
+/**
+ * Visit.clinicalEvents
+ */
+export type Visit$clinicalEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClinicalEvent
+   */
+  select?: Prisma.ClinicalEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClinicalEvent
+   */
+  omit?: Prisma.ClinicalEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClinicalEventInclude<ExtArgs> | null
+  where?: Prisma.ClinicalEventWhereInput
+  orderBy?: Prisma.ClinicalEventOrderByWithRelationInput | Prisma.ClinicalEventOrderByWithRelationInput[]
+  cursor?: Prisma.ClinicalEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClinicalEventScalarFieldEnum | Prisma.ClinicalEventScalarFieldEnum[]
 }
 
 /**

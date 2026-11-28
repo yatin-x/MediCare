@@ -17,6 +17,7 @@ interface ReportVisit {
   patientName: string | null
   symptoms: string[]
   medicines: string[]
+  allergies?: string[]
   advice: string[]
   duration: string | null
   urgency: string | null
@@ -110,9 +111,19 @@ export default function PatientReportPage() {
         </section>
 
         <section className="pat-card" style={{ padding: 22, marginBottom: 16 }}>
-          <h2 className="pat-label">From this visit (not a prescription)</h2>
+          <h2 className="pat-label">From this visit</h2>
           <p style={{ marginBottom: 8 }}><strong>Symptoms:</strong> {visit.symptoms.length ? visit.symptoms.join(', ') : 'none listed'}</p>
-          <p style={{ marginBottom: 8 }}><strong>Medicines mentioned:</strong> {visit.medicines.length ? visit.medicines.join(', ') : 'none listed'}</p>
+          <p style={{ marginBottom: 8 }}>
+            <strong>Medicines mentioned:</strong>{' '}
+            {visit.medicines.length ? visit.medicines.join(', ') : 'none confirmed'}
+          </p>
+          <p style={{ marginBottom: 8 }}>
+            <strong>Allergies mentioned:</strong>{' '}
+            {visit.allergies?.length ? visit.allergies.join(', ') : 'none confirmed'}
+          </p>
+          <p style={{ fontSize: 14, color: 'var(--pat-muted)', marginBottom: 8 }}>
+            Mentioned in the consult, not a prescription.
+          </p>
           <p><strong>Advice:</strong> {visit.advice.length ? visit.advice.join(', ') : 'none listed'}</p>
         </section>
 

@@ -40,3 +40,5 @@ yarn-error.log*
 # python
 ai-service/.venv/
 .cursor
+/paper
+/research

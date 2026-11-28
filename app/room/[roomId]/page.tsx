@@ -29,7 +29,7 @@ type VisitContext = {
   visitNumber: number
   patientName: string | null
   allergies: string[]
-  priorVisits: Array<{ id: string; line: string }>
+  priorVisits: Array<{ id: string; line: string; confirmed?: Array<{ id: string; kind: string; text: string }> }>
 }
 
 export default function RoomPage() {
@@ -91,7 +91,11 @@ export default function RoomPage() {
           visitNumber: d.visitNumber,
           patientName: d.patientName,
           allergies: d.allergies ?? [],
-          priorVisits: (d.priorVisits ?? []).map((p: { id: string; line: string }) => ({ id: p.id, line: p.line })),
+          priorVisits: (d.priorVisits ?? []).map((p: {
+            id: string
+            line: string
+            confirmed?: Array<{ id: string; kind: string; text: string }>
+          }) => ({ id: p.id, line: p.line, confirmed: p.confirmed ?? [] })),
         })
       })
       .catch(() => {})
@@ -553,7 +557,14 @@ export default function RoomPage() {
                 <p style={{ fontSize: 11, color: '#f59e0b', marginBottom: 6 }}>Allergies: {visitCtx.allergies.join(', ')}</p>
               )}
               {visitCtx.priorVisits.map(p => (
-                <p key={p.id} style={{ fontSize: 11, color: '#ccc', marginBottom: 4, lineHeight: 1.4 }}>{p.line}</p>
+                <div key={p.id} style={{ marginBottom: 6 }}>
+                  <p style={{ fontSize: 11, color: '#ccc', marginBottom: 2, lineHeight: 1.4 }}>{p.line}</p>
+                  {p.confirmed?.map(a => (
+                    <p key={a.id} style={{ fontSize: 10, color: '#94a3b8', marginBottom: 2 }}>
+                      Confirmed {a.kind}: {a.text}
+                    </p>
+                  ))}
+                </div>
               ))}
             </div>
           )}

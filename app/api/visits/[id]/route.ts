@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/authOptions'
 import { prisma } from '@/lib/prisma'
+import { liveConfirmed } from '@/lib/agent/memory'
 import { formatPriorLine, visitNumberFromPriorCount } from '@/lib/agent/patientContext'
-import { listPriorVisits } from '@/lib/agent/tools'
+import { listMemoryAssertions, listPriorVisits } from '@/lib/agent/tools'
 
 export async function GET(
   _req: Request,
@@ -29,6 +30,8 @@ export async function GET(
       },
       approvals: { orderBy: { createdAt: 'asc' } },
       events: { orderBy: { createdAt: 'asc' }, take: 50 },
+      clinicalEvents: { orderBy: { createdAt: 'asc' } },
+      assertions: { orderBy: { createdAt: 'asc' } },
     },
   })
   if (!visit) {
@@ -44,6 +47,8 @@ export async function GET(
   }
 
   const prior = visit.patientId ? await listPriorVisits(visit.patientId, visit.id) : []
+  const memory = visit.patientId ? await listMemoryAssertions(visit.patientId, visit.id) : []
+  const confirmed = liveConfirmed(memory)
   return NextResponse.json({
     visit,
     visitNumber: visitNumberFromPriorCount(prior.length),
@@ -57,6 +62,9 @@ export async function GET(
       urgency: p.urgency,
       summary: p.summary,
       noteStatus: p.noteStatus,
+      confirmed: confirmed
+        .filter(a => a.visitId === p.id)
+        .map(a => ({ id: a.id, kind: a.kind, text: a.text })),
     })),
   })
 }

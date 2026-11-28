@@ -35,6 +35,10 @@ export async function GET(
       patientSummary: true,
       status: true,
       createdAt: true,
+      assertions: {
+        where: { status: 'clinician_confirmed' },
+        select: { kind: true, text: true, quote: true },
+      },
     },
   })
   if (!visit) {
@@ -65,11 +69,20 @@ export async function GET(
     })
     : null
 
+  const confirmed = visit.assertions
+  const confirmedMedicines = confirmed.filter(a => a.kind === 'medicine').map(a => a.text)
+  const confirmedAllergies = confirmed.filter(a => a.kind === 'allergy').map(a => a.text)
+  const confirmedSymptoms = confirmed.filter(a => a.kind === 'symptom').map(a => a.text)
+
   return NextResponse.json({
     visit: {
       ...visit,
       report: visit.patientSummary || visit.soapDraft || visit.summary,
       visitNumber: visitNumberFromPriorCount(prior.length),
+      medicines: confirmedMedicines,
+      allergies: confirmedAllergies,
+      symptoms: confirmedSymptoms.length ? confirmedSymptoms : visit.symptoms,
+      mentionDisclaimer: 'mentioned in the consult, not a prescription',
     },
     followUp,
     priorVisits: prior.map((p, i) => ({

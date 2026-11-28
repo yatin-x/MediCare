@@ -23,6 +23,26 @@ export async function getPatientChart(patientId: string) {
   })
 }
 
+export async function listMemoryAssertions(patientId: string, excludeVisitId: string) {
+  return prisma.clinicalAssertion.findMany({
+    where: {
+      patientId,
+      visitId: { not: excludeVisitId },
+      status: { not: 'rejected' },
+    },
+    select: {
+      id: true,
+      visitId: true,
+      kind: true,
+      text: true,
+      status: true,
+      supersedesId: true,
+      createdAt: true,
+    },
+    orderBy: { createdAt: 'asc' },
+  })
+}
+
 export async function listPriorVisits(patientId: string, excludeVisitId: string) {
   return prisma.visit.findMany({
     where: {

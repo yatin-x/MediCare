@@ -56,6 +56,8 @@ model Patient {
   doctor       User?         @relation("DoctorPatients", fields: [doctorId], references: [id])
   user         User?         @relation("PatientLogin", fields: [userId], references: [id])
   visits       Visit[]
+  assertions   ClinicalAssertion[]
+  clinicalEvents ClinicalEvent[]
 }
 
 model Appointment {
@@ -106,6 +108,48 @@ model Visit {
   events        VisitEvent[]
   agentRuns     AgentRun[]
   approvals     Approval[]
+  assertions    ClinicalAssertion[]
+  clinicalEvents ClinicalEvent[]
+}
+
+model ClinicalAssertion {
+  id           String   @id @default(uuid())
+  patientId    String
+  visitId      String
+  kind         String
+  text         String
+  status       String
+  quote        String?
+  start        Int?
+  end          Int?
+  supersedesId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  patient      Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  visit        Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  supersedes   ClinicalAssertion?  @relation("AssertionSupersedes", fields: [supersedesId], references: [id])
+  supersededBy ClinicalAssertion[] @relation("AssertionSupersedes")
+  events       ClinicalEvent[]
+
+  @@index([patientId, kind, status])
+  @@index([visitId])
+}
+
+model ClinicalEvent {
+  id          String   @id @default(uuid())
+  patientId   String
+  visitId     String
+  type        String
+  summary     String
+  status      String   @default("open")
+  assertionId String?
+  createdAt   DateTime @default(now())
+  patient     Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  visit       Visit    @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  assertion   ClinicalAssertion? @relation(fields: [assertionId], references: [id], onDelete: SetNull)
+
+  @@index([visitId, status])
+  @@index([patientId, type])
 }
 
 model VisitEvent {
